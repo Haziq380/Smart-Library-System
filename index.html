@@ -87,7 +87,7 @@ button{transition:scale .15s}button:active{scale:.93}
 <nav></nav></div>
 <script>
 const $=id=>document.getElementById(id);
-const B=[['Atomic Habits','James Clear',2018,'Psychology',1,1],['Dune','Frank Herbert',1965,'Science Fiction',2,0],['The Hobbit','J.R.R Tolkien',1937,'Fiction',1,1],['Steve Jobs','Walter Isaacson',2011,'Nonfiction',3,1]];
+const B=[['Atomic Habits','James Clear',2018,'Psychology',1,1],['Dune','Frank Herbert',1965,'Science Fiction',2,0],['The Hobbit','J.R.R Tolkien',1937,'Fiction',1,1],['Steve Jobs','Walter Isaacson',2011,'Nonfiction',3,1],['1984', 'George Orwell', 1949, 'Fiction', 1, 1],['Pride and Prejudice', 'Jane Austen', 1813, 'Romance', 2, 1],['Sapiens', 'Yuval Noah Harari', 2011, 'History', 3, 1],['Thinking, Fast and Slow', 'Daniel Kahneman', 2011, 'Psychology', 1, 0],['Meditations', 'Marcus Aurelius', 180, 'Philosophy', 4, 1],['The Story of Art', 'E.H. Gombrich', 1950, 'Art', 4, 1],['And Then There Were None', 'Agatha Christie', 1939, 'Mystery', 2, 1],['Dracula', 'Bram Stoker', 1897, 'Horror', 3, 1],['Foundation', 'Isaac Asimov', 1951, 'Science Fiction', 2, 1],['A Brief History of Time', 'Stephen Hawking', 1988, 'Nonfiction', 1, 1],['The Alchemist', 'Paulo Coelho', 1988, 'Fiction', 1, 0],['Frankenstein', 'Mary Shelley', 1818, 'Horror', 4, 1]];
 const G=['Fiction','Science Fiction','Psychology','Art','Nonfiction','Philosophy','Mystery','History','Romance','Horror'];
 let genre='',floor=1,shelf='',book='',res=[];try{res=JSON.parse(localStorage.res||'[]')}catch(e){}
 function go(s){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==s));document.querySelector('nav').style.display=s=='splash'?'none':'';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s==s));$('menu').hidden=true}
@@ -173,6 +173,20 @@ $('ok').onclick=()=>{const p=+$('pd').value,r=+$('rd').value;if(!p||!r){$('er').
 addEventListener('keydown',e=>{if(e.key=='Escape')close()});
 const g=go;go=s=>{close();g(s);if(s=='book')render()};
 render();list();
+})();
+</script>
+<style>.more{position:absolute;left:0;width:100%;padding-bottom:60px}.more h2{margin:0 0 40px;font-size:56px;color:var(--m)}#mybk+.more{position:static}</style>
+<script>
+(()=>{
+const BI=$('list').querySelector('img').src;
+const add=(id,top,after)=>{(after||$(id)).insertAdjacentHTML(after?'afterend':'beforeend',`<div class="more" id="m-${id}" style="top:${top}px"></div>`)};
+add('home',1990);
+const fill=(id,title,books)=>{$('m-'+id).innerHTML=`<h2 class="j">${title}</h2>`+books.map(b=>{const i=B.indexOf(b),t=[...$('mybk').querySelectorAll('h3')].some(h=>h.textContent==b[0]);return`<div class="card"><img src="${BI}" alt="" style="margin-right:49px"><div><h2 style="margin:0;color:#fff;font:700 49px Tinos;text-transform:none;text-align:left">${b[0]}</h2><p>${b[1]}, ${b[2]}${b[5]?'':' (on loan)'}</p><button class="y" onclick="reserve(${i})">${b[5]?(t?'RESERVED ✓':'RESERVE'):(t?'WAITING ✓':'WAITLIST')}</button><button class="y" onclick="show(${i})">ON MAP</button></div></div>`}).join('')};
+const refresh=()=>{fill('home','More books',B.slice(4));};
+const p=plan;plan=function(){p();refresh()};
+const g=go;go=s=>{g(s);refresh()};
+const c=cancelBk;cancelBk=i=>{c(i);refresh()};
+refresh();
 })();
 </script>
 </body></html>
